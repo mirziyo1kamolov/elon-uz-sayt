@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  @apply bg-white text-gray-800 dark:bg-surface-950 dark:text-gray-100 transition-colors;
+}
+
+/* --- Fon effektlari: xira ko'k "yorug'lik" dog'lari (premium, texnologik hissi uchun) --- */
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Tugmalar --- */
+.btn-primary {
+  @apply relative bg-brand-gradient text-white font-bold py-3 px-6 rounded-xl text-base
+         transition shadow-glow-sm hover:shadow-glow hover:-translate-y-0.5
+         disabled:opacity-60 disabled:hover:translate-y-0 disabled:shadow-none;
+}
+
+.btn-secondary {
+  @apply bg-white dark:bg-surface-800 border-2 border-gray-200 dark:border-white/10
+         hover:border-brand-400 dark:hover:border-brand-400 text-gray-700 dark:text-gray-200
+         font-semibold py-3 px-6 rounded-xl text-base transition;
+}
+
+.input-field {
+  @apply w-full border-2 border-gray-200 dark:border-white/10 bg-white dark:bg-surface-900
+         rounded-xl py-3 px-4 text-base focus:outline-none focus:border-brand-400
+         focus:ring-4 focus:ring-brand-400/10 transition text-gray-800 dark:text-gray-100;
+}
+
+.card {
+  @apply bg-white dark:bg-surface-900 border border-gray-100 dark:border-white/5
+         rounded-2xl shadow-sm dark:shadow-none;
+}
+
+/* Gradient matn (sarlavhalar uchun "premium" urg'u) */
+.text-gradient {
+  @apply bg-brand-gradient bg-clip-text text-transparent;
+}
+
+/* Skroll-bar'ni ingichka va temaga mos qilish (ixtiyoriy nafis detal) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-white/10 rounded-full; }
+
+/* ===== Xarita: narx belgilari va guruhlar (Leaflet) ===== */
+.elonuz-pin {
+  transform: translate(-50%, -100%);
+  display: inline-block;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border: 2px solid #1565d8;
+  border-radius: 999px;
+  font: 800 13px/1.2 Manrope, 'Segoe UI', sans-serif;
+  color: #0b1220;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  position: relative;
+}
+.elonuz-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: inherit;
+  border-bottom: 0;
+}
+.elonuz-pin:hover { transform: translate(-50%, -100%) scale(1.08); }
+.elonuz-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #1565d8;
+  color: #fff;
+  font: 800 14px Manrope, 'Segoe UI', sans-serif;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(21, 101, 216, 0.5);
+}
+.leaflet-popup-content { margin: 10px; }
+
+/* ===== "SOTILADI" stikeri (chop etish uchun) ===== */
+.sticker-sheet {
+  margin: 0 auto 32px;
+  background: #fff;
+  color: #0b1220;
+  border: 3px solid #0b1220;
+  display: flex;
+  flex-direction: column;
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+.sticker-a4 { width: 190mm; min-height: 270mm; }
+.sticker-a5 { width: 136mm; min-height: 190mm; }
+.sticker-head {
+  background: #e11d2e;
+  color: #fff;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 6mm 0;
+}
+.sticker-a4 .sticker-head { font-size: 34mm; line-height: 1; }
+.sticker-a5 .sticker-head { font-size: 22mm; line-height: 1; }
+.sticker-body { flex: 1; padding: 8mm 10mm; display: flex; flex-direction: column; gap: 5mm; }
+.sticker-title { font-weight: 800; font-size: 11mm; line-height: 1.15; overflow-wrap: anywhere; }
+.sticker-a5 .sticker-title { font-size: 7.5mm; }
+.sticker-price { font-weight: 900; font-size: 14mm; color: #1565d8; line-height: 1.1; }
+.sticker-a5 .sticker-price { font-size: 9.5mm; }
+.sticker-phone { font-weight: 900; font-size: 13mm; line-height: 1.1; white-space: nowrap; }
+.sticker-a5 .sticker-phone { font-size: 8.5mm; }
+.sticker-qr-row { display: flex; align-items: center; gap: 6mm; margin-top: auto; }
+.sticker-qr { width: 85mm; height: 85mm; flex-shrink: 0; }
+.sticker-a5 .sticker-qr { width: 42mm; height: 42mm; }
+.sticker-qr svg { width: 100%; height: 100%; display: block; }
+.sticker-qr-text { display: flex; flex-direction: column; gap: 3mm; font-size: 7.5mm; line-height: 1.25; }
+.sticker-a5 .sticker-qr-text { font-size: 4.2mm; }
+.sticker-qr-text span { color: #4a5568; font-size: 0.8em; }
+.sticker-foot { background: #0b1220; color: #fff; text-align: center; padding: 4mm; font-size: 6mm; }
+.sticker-foot b { color: #5ea2ff; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .sticker-sheet { box-shadow: none; margin: 0 auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sticker-a4 { min-height: 275mm; }
+}
